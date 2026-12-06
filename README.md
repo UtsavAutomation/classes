@@ -3,6 +3,14 @@
 Built 2026-12-03, user-approved on voice call. Port of the Activepieces
 'Untitled' flow Code step (inspected read-only, nothing changed there).
 
+## No AI — properly manual bot
+This is a manual, rule-based bot. There is no AI in it — no AI model, no
+chatbot, no auto-reply, no learning, and no AI API calls anywhere in the code.
+It only does two fixed things on a timer: fetch today's classes from the LMS
+and send the fixed morning summary and live alerts, exactly as written in
+`lms_fetch.py`, `send_morning.py`, and `live_watcher.py`. It never reads or
+answers incoming messages.
+
 ## The two alerts
 1. **Morning, 07:00 IST daily** — `send_morning.py` (cron `30 1 * * *` UTC).
    Fetches today's classes from LMS Supabase, builds the exact same summary
