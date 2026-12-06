@@ -1,0 +1,20 @@
+[Unit]
+Description=Classes WhatsApp bridge (Baileys send-only, localhost API)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/classes-alerts/bridge
+EnvironmentFile=/home/ubuntu/classes-alerts/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=10
+# Hard cap so the bridge can never OOM-kill the live Dhan listener on this
+# 952 MB box. Bridge normally uses ~150-250 MB.
+MemoryMax=256M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
