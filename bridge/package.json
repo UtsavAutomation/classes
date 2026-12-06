@@ -1,0 +1,1 @@
+{"dependencies":{"@whiskeysockets/baileys":"^7.0.1","pino":"^9.0.0","qrcode":"^1.5.4"},"description":"Minimal Baileys-only WhatsApp sender for Classes class alerts (send-only, localhost HTTP API).","main":"server.js","name":"classes-bridge","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
